@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FATE ARCHIVE – Tác phẩm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="book.css" />
+  </head>
+  <body>
+    <input
+      type="checkbox"
+      id="sidebar-toggle"
+      class="sidebar-toggle"
+      aria-hidden="true"
+    />
+    <div class="app-layout">
+      <div class="main-content">
+        <main class="work-page">
+          <a href="index.html#stories" class="work-back">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            <span>Quay lại</span>
+          </a>
+
+          <header class="work-hero">
+            <div class="work-cover" id="work-cover">
+              <span id="work-cover-text"></span>
+            </div>
+            <div>
+              <h1 class="work-title" id="work-title"></h1>
+              <p class="work-author" id="work-author"></p>
+              <p class="work-studio" id="work-studio"></p>
+              <p class="work-meta" id="work-meta"></p>
+            </div>
+          </header>
+
+          <p class="work-desc" id="work-desc"></p>
+          <a href="#volumes" class="btn-volumes">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M2 5.5C5 4 8.500 4 12 6c3.500-2 7-2 10-.5V19c-3-1.500-6.500-1.500-10 .5-3.500-2-7-2-10-.5z"
+              />
+              <path d="M12 6v13.500" />
+            </svg>
+            Volumes
+          </a>
+
+          <section id="volumes" class="volumes-section">
+            <h2>Volumes</h2>
+            <div class="volume-grid" id="volume-grid"></div>
+          </section>
+        </main>
+      </div>
+      <aside class="right-taskbar" aria-label="Thanh công cụ bên phải">
+        <div class="taskbar-top">
+          <!-- 3 icon cũ được giữ lại: Đăng nhập, Ngôn ngữ, Chia sẻ -->
+          <div class="kept-icons">
+            <a
+              href="#login-modal"
+              class="icon-btn"
+              title="Đăng nhập"
+              aria-label="Đăng nhập"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              >
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5 19.5c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5" />
+              </svg>
+            </a>
+          </div>
+
+          <nav class="taskbar-nav">
+            <a href="index.html#home" class="task-link" title="Home">
+              <span class="nav-ico">⌂</span>
+              <span class="nav-label">Home</span>
+            </a>
+
+            <p class="task-group-title">DATABASE</p>
+            <a href="index.html#stories" class="task-link" title="FGO Reader">
+              <span class="nav-ico">▤</span>
+              <span class="nav-label">FGO Reader</span>
+            </a>
+            <a href="index.html#areas" class="task-link" title="Main areas">
+              <span class="nav-ico">◫</span>
+              <span class="nav-label">Main areas</span>
+            </a>
+            <a href="index.html#characters" class="task-link" title="Servants">
+              <span class="nav-ico">✦</span>
+              <span class="nav-label">Servants</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="taskbar-bottom">
+          <a href="#login-modal" class="signin-card" title="Đăng nhập">
+            <span class="signin-icon">↳</span>
+            <div class="signin-text">
+              <strong>Đăng nhập</strong>
+              <small>Truy cập tài khoản</small>
+            </div>
+          </a>
+
+          <!-- Nút Collapse / Mở rộng thanh taskbar -->
+          <label
+            for="sidebar-toggle"
+            class="collapse-btn"
+            title="Thu gọn / Mở rộng thanh bên"
+          >
+            <span class="collapse-arrow">›</span>
+            <span class="collapse-label">Collapse</span>
+          </label>
+        </div>
+      </aside>
+    </div>
+    <!-- POPUP ĐĂNG NHẬP CŨ (Hoạt động hoàn toàn bằng CSS :target) -->
+    <div
+      id="login-modal"
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="login-title"
+    >
+      <a
+        href="index.html#home"
+        class="modal-backdrop-close"
+        aria-label="Đóng popup"
+      ></a>
+      <div class="modal-box">
+        <a href="index.html#home" class="modal-close" aria-label="Đóng">×</a>
+        <form class="login-form" action="#" method="post">
+          <label class="field">
+            <span>Email / Tên tài khoản</span>
+            <input type="text" placeholder="nhap@email.com" required />
+          </label>
+
+          <label class="field">
+            <span>Mật khẩu</span>
+            <input type="password" placeholder="••••••••" required />
+          </label>
+
+          <div class="form-row">
+            <label class="remember">
+              <input type="checkbox" />
+              <span>Ghi nhớ đăng nhập</span>
+            </label>
+            <a href="#login-modal" class="forgot-link">Quên mật khẩu?</a>
+          </div>
+
+          <button type="submit" class="btn-submit">Đăng nhập</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="img-fallback.js"></script>
+    <script src="data.js"></script>
+    <script>
+      const wid = new URLSearchParams(location.search).get("work");
+      const w = WORKS[wid] || WORKS.fsn;
+      document.title = w.title + " – FATE ARCHIVE";
+      document.getElementById("work-title").textContent = w.title;
+      document.getElementById("work-author").textContent = w.author;
+      document.getElementById("work-studio").textContent = w.studio;
+      document.getElementById("work-meta").textContent =
+        w.volumes.length + " tập";
+      document.getElementById("work-desc").textContent = w.desc;
+      const cv = document.getElementById("work-cover");
+      cv.style.background = w.gradient;
+      tryImage(w.image, (u) => {
+        cv.style.background = `url("${u}") center/cover`;
+      });
+
+      const grid = document.getElementById("volume-grid");
+      w.volumes.forEach((bid) => {
+        const b = BOOKS[bid];
+        const a = document.createElement("a");
+        a.className = "volume-card";
+        a.href = "reader.html?book=" + bid;
+        a.innerHTML =
+          `<div class="volume-cover" style="background:${b.gradient}">` +
+          `<img alt="" /></div>` +
+          `<span class="volume-vol">${b.vol}</span>` +
+          `<h3>${b.title}</h3><p>${b.desc}</p>` +
+          `<span class="volume-read">Read volume →</span>`;
+        grid.appendChild(a);
+        const im = a.querySelector("img");
+        tryImage(
+          b.image,
+          (u) => {
+            im.src = u;
+          },
+          () => im.remove(),
+        );
+      });
+    </script>
+  </body>
+</html>

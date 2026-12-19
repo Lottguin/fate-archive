@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FATE ARCHIVE – Đọc truyện</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="book.css" />
+  </head>
+  <body>
+    <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle" aria-hidden="true" />
+    <div class="app-layout">
+      <div class="main-content">
+<main class="reader-page">
+      <a href="index.html#stories" class="reader-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        <span id="back-label">Fate/stay night</span>
+      </a>
+
+      <header class="reader-hero">
+        <div class="reader-thumb" id="book-thumb"></div>
+        <div>
+          <span class="reader-kicker" id="book-kicker"></span>
+          <h1 class="reader-title" id="book-title"></h1>
+          <p class="reader-hint">Pick up your reading · chạm vào chữ để ẩn thanh điều khiển</p>
+        </div>
+      </header>
+
+      <section class="reader-panel" id="reader-panel">
+        <div class="reader-bar">
+          <div>
+            <span class="reader-bar-vol" id="bar-vol"></span>
+            <span class="reader-bar-title" id="bar-title"></span>
+          </div>
+          <div class="reader-actions">
+            <button class="reader-btn" id="btn-hide" title="Ẩn thanh điều khiển" aria-label="Ẩn thanh điều khiển">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3l18 18" />
+                <path d="M10.6 6.1A10.7 10.7 0 0 1 12 6c5 0 9 4 10 6-.4.8-1.2 2-2.4 3.1M6.6 6.7C4.3 8.2 2.7 10.3 2 12c1 2 5 6 10 6 1.5 0 2.9-.4 4.1-1" />
+                <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+              </svg>
+            </button>
+            <button class="reader-btn" id="btn-full" title="Toàn màn hình" aria-label="Toàn màn hình">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="reader-body" id="reader-body">
+          <div class="reader-cover" id="book-cover"><span id="cover-text"></span></div>
+          <article class="reader-text" id="book-text"></article>
+        </div>
+
+        <nav class="reader-pager" id="reader-pager" aria-label="Chuyển trang">
+          <button class="pager-btn" id="pg-first" title="Trang đầu" aria-label="Trang đầu">«</button>
+          <button class="pager-btn" id="pg-prev" title="Trang trước" aria-label="Trang trước">‹</button>
+          <input type="range" id="pg-range" class="pager-range" min="1" value="1" aria-label="Kéo để chọn trang" />
+          <span class="pager-count" id="pg-count">1 / 1</span>
+          <button class="pager-btn" id="pg-next" title="Trang sau" aria-label="Trang sau">›</button>
+          <button class="pager-btn" id="pg-last" title="Trang cuối" aria-label="Trang cuối">»</button>
+        </nav>
+      </section>
+    </main>
+      </div>
+      <aside class="right-taskbar" aria-label="Thanh công cụ bên phải">
+        <div class="taskbar-top">
+          <!-- 3 icon cũ được giữ lại: Đăng nhập, Ngôn ngữ, Chia sẻ -->
+          <div class="kept-icons">
+            <a
+              href="#login-modal"
+              class="icon-btn"
+              title="Đăng nhập"
+              aria-label="Đăng nhập"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              >
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5 19.5c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5" />
+              </svg>
+            </a>
+          </div>
+
+          <nav class="taskbar-nav">
+            <a href="index.html#home" class="task-link" title="Home">
+              <span class="nav-ico">⌂</span>
+              <span class="nav-label">Home</span>
+            </a>
+
+            <p class="task-group-title">DATABASE</p>
+            <a href="index.html#stories" class="task-link" title="FGO Reader">
+              <span class="nav-ico">▤</span>
+              <span class="nav-label">FGO Reader</span>
+            </a>
+            <a href="index.html#areas" class="task-link" title="Main areas">
+              <span class="nav-ico">◫</span>
+              <span class="nav-label">Main areas</span>
+            </a>
+            <a href="index.html#characters" class="task-link" title="Servants">
+              <span class="nav-ico">✦</span>
+              <span class="nav-label">Servants</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="taskbar-bottom">
+          <a href="#login-modal" class="signin-card" title="Đăng nhập">
+            <span class="signin-icon">↳</span>
+            <div class="signin-text">
+              <strong>Đăng nhập</strong>
+              <small>Truy cập tài khoản</small>
+            </div>
+          </a>
+
+          <!-- Nút Collapse / Mở rộng thanh taskbar -->
+          <label
+            for="sidebar-toggle"
+            class="collapse-btn"
+            title="Thu gọn / Mở rộng thanh bên"
+          >
+            <span class="collapse-arrow">›</span>
+            <span class="collapse-label">Collapse</span>
+          </label>
+        </div>
+      </aside>
+    </div>
+    <!-- POPUP ĐĂNG NHẬP CŨ (Hoạt động hoàn toàn bằng CSS :target) -->
+    <div
+      id="login-modal"
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="login-title"
+    >
+      <a href="index.html#home" class="modal-backdrop-close" aria-label="Đóng popup"></a>
+      <div class="modal-box">
+        <a href="index.html#home" class="modal-close" aria-label="Đóng">×</a>
+        <form class="login-form" action="#" method="post">
+          <label class="field">
+            <span>Email / Tên tài khoản</span>
+            <input type="text" placeholder="nhap@email.com" required />
+          </label>
+
+          <label class="field">
+            <span>Mật khẩu</span>
+            <input type="password" placeholder="••••••••" required />
+          </label>
+
+          <div class="form-row">
+            <label class="remember">
+              <input type="checkbox" />
+              <span>Ghi nhớ đăng nhập</span>
+            </label>
+            <a href="#login-modal" class="forgot-link">Quên mật khẩu?</a>
+          </div>
+
+          <button type="submit" class="btn-submit">Đăng nhập</button>
+        </form>
+      </div>
+    </div>
+  
+    
+
+    <script src="img-fallback.js"></script>
+    <script src="data.js"></script>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const id = params.get("book");
+      const book = BOOKS[id] || BOOKS.hf;
+      const work = WORKS[book.work];
+      const bg = book.gradient;
+
+      document.title = book.title + " – FATE ARCHIVE";
+      document.getElementById("back-label").textContent = work.title;
+      document.querySelector(".reader-back").href = "work.html?work=" + book.work;
+      document.getElementById("book-kicker").textContent = `${book.vol} · ${work.author}`;
+      document.getElementById("book-title").textContent = book.title;
+      document.getElementById("bar-vol").textContent = book.vol;
+      document.getElementById("bar-title").textContent = book.title;
+      document.getElementById("book-thumb").style.background = bg;
+      document.getElementById("book-thumb").style.backgroundSize = "cover";
+      const cover = document.getElementById("book-cover");
+      cover.style.background = bg;
+      cover.style.backgroundSize = "cover";
+      document.getElementById("cover-text").textContent = book.label;
+      // Nếu có ảnh bìa thật thì phủ lên màu nền
+      if (book.image) {
+        tryImage(book.image, (u) => {
+          const url = `url("${u}")`;
+          document.getElementById("book-thumb").style.background = url + " center/cover";
+          cover.style.background = url + " center/cover";
+          document.getElementById("cover-text").textContent = "";
+        });
+      }
+
+      // Các trang nội dung. Trang 1 là bìa; thay các đoạn dưới bằng nội dung thật.
+      const PAGES = [
+        null, // bìa
+        "<h2>Chương 1</h2><p>Đây là nơi hiển thị nội dung truyện. Hãy thay đoạn này bằng nội dung thật của tập bạn muốn đọc.</p>",
+        "<p>Mỗi phần tử trong mảng PAGES là một trang. Thêm bao nhiêu trang cũng được.</p>",
+        "<p>Dùng nút ‹ ›, thanh kéo, hoặc phím mũi tên trái / phải để chuyển trang.</p>",
+      ];
+
+      const textEl = document.getElementById("book-text");
+      const coverEl = document.getElementById("book-cover");
+      const range = document.getElementById("pg-range");
+      const count = document.getElementById("pg-count");
+      const KEY = "fate-page-" + (id || "hf");
+      let page = 1;
+      try { page = parseInt(localStorage.getItem(KEY)) || 1; } catch (e) {}
+      const total = PAGES.length;
+      range.max = total;
+
+      function goTo(n) {
+        page = Math.min(Math.max(n, 1), total);
+        const content = PAGES[page - 1];
+        coverEl.style.display = content === null ? "flex" : "none";
+        textEl.innerHTML = content === null ? "" : content;
+        range.value = page;
+        count.textContent = page + " / " + total;
+        document.getElementById("pg-first").disabled = document.getElementById("pg-prev").disabled = page === 1;
+        document.getElementById("pg-last").disabled = document.getElementById("pg-next").disabled = page === total;
+        try { localStorage.setItem(KEY, page); } catch (e) {}
+        document.getElementById("reader-panel").scrollTop = 0;
+        if (!document.fullscreenElement) window.scrollTo({ top: document.getElementById("reader-panel").offsetTop - 12, behavior: "smooth" });
+      }
+
+      document.getElementById("pg-first").addEventListener("click", () => goTo(1));
+      document.getElementById("pg-prev").addEventListener("click", () => goTo(page - 1));
+      document.getElementById("pg-next").addEventListener("click", () => goTo(page + 1));
+      document.getElementById("pg-last").addEventListener("click", () => goTo(total));
+      range.addEventListener("input", () => goTo(parseInt(range.value)));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") goTo(page - 1);
+        if (e.key === "ArrowRight") goTo(page + 1);
+      });
+      goTo(page);
+
+      // Ẩn / hiện thanh điều khiển
+      const panel = document.getElementById("reader-panel");
+      const toggle = () => panel.classList.toggle("controls-hidden");
+      document.getElementById("btn-hide").addEventListener("click", toggle);
+      document.getElementById("reader-body").addEventListener("click", toggle);
+
+      // Toàn màn hình
+      document.getElementById("btn-full").addEventListener("click", () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else panel.requestFullscreen && panel.requestFullscreen();
+      });
+    </script>
+  </body>
+</html>
