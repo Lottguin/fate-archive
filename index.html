@@ -1,535 +1,588 @@
 <!doctype html>
 <html lang="vi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FATE ARCHIVE</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="book.css" />
-  </head>
-  <body>
-    <!-- Checkbox ẩn dùng để bật/tắt (thu gọn / mở rộng) taskbar bên phải bằng CSS thuần -->
-    <input
-      type="checkbox"
-      id="sidebar-toggle"
-      class="sidebar-toggle"
-      aria-hidden="true"
-    />
 
-    <div class="app-layout">
-      <!-- NỘI DUNG CHÍNH BÊN TRÁI -->
-      <main class="main-content">
-        <!-- Thanh công cụ trên cùng giống Fate Café (tiêu đề nhỏ + ô tìm kiếm) -->
-        <div class="top-utility-bar">
-          <div class="utility-left">
-            <span class="utility-tag">FATE ARCHIVE</span>
-            <span class="utility-sub">Tuyển tập &amp; Nhân vật</span>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FATE ARCHIVE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="book.css" />
+</head>
+
+<body>
+  <!-- Checkbox ẩn dùng để bật/tắt (thu gọn / mở rộng) taskbar bên phải bằng CSS thuần -->
+  <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle" aria-hidden="true" />
+
+  <div class="app-layout">
+    <!-- NỘI DUNG CHÍNH BÊN TRÁI -->
+    <main class="main-content">
+      <!-- Thanh công cụ trên cùng giống Fate Café (tiêu đề nhỏ + ô tìm kiếm) -->
+      <div class="top-utility-bar">
+        <div class="utility-left">
+          <span class="utility-tag">FATE ARCHIVE</span>
+          <span class="utility-sub">Tuyển tập &amp; Nhân vật</span>
+        </div>
+      </div>
+
+      <!-- 1. KHUNG VIDEO FATE TỰ ĐỘNG CHẠY -->
+      <section id="home" class="video-hero">
+        <div class="video-frame">
+          <video class="hero-video" id="hero-video" autoplay muted loop playsinline>
+            <source src="introduction.mp4" type="video/mp4" />
+            Trình duyệt của bạn không hỗ trợ thẻ video.
+          </video>
+
+          <div class="video-vignette"></div>
+
+          <button type="button" class="video-toggle" id="video-toggle" aria-label="Tạm dừng video"
+            title="Tạm dừng / Tiếp tục phát">
+            <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="5" width="4" height="14" rx="1" />
+              <rect x="14" y="5" width="4" height="14" rx="1" />
+            </svg>
+            <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z" />
+            </svg>
+          </button>
+
+          <div class="video-caption">
+            <span class="caption-tag">FATE</span>
+            <h1>FATE SERIES</h1>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PHẦN TRUYỆN (Kệ sách cuộn ngang giống Fate Café) -->
+      <section id="stories" class="content-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">KỆ SÁCH</span>
+            <h2>The Fate Collection</h2>
           </div>
         </div>
 
-        <!-- 1. KHUNG VIDEO FATE TỰ ĐỘNG CHẠY -->
-        <section id="home" class="video-hero">
-          <div class="video-frame">
-            <img class="hero-video" id="hero-video" src="video/fate.webp" alt="Fate Series" />
-            <div class="video-vignette"></div>
-
-            <button
-              type="button"
-              class="video-toggle"
-              id="video-toggle"
-              aria-label="Tạm dừng video"
-              title="Tạm dừng / Tiếp tục phát"
-            >
-              <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor">
-                <rect x="6" y="5" width="4" height="14" rx="1" />
-                <rect x="14" y="5" width="4" height="14" rx="1" />
-              </svg>
-              <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"
-                />
-              </svg>
-            </button>
-
-            <div class="video-caption">
-              <span class="caption-tag">FATE</span>
-              <h1>FATE SERIES</h1>
+        <div class="novel-scroll">
+          <a class="novel-card" href="work.html?work=fsn">
+            <div class="novel-cover cover-hf">
+              <img class="cover-img" data-img="img/fsn" alt="" loading="lazy" onerror="this.remove()" />
+              <span class="cover-label">Fate/stay night</span>
             </div>
-          </div>
-        </section>
-
-        <!-- 2. PHẦN TRUYỆN (Kệ sách cuộn ngang giống Fate Café) -->
-        <section id="stories" class="content-section">
-          <div class="section-header">
-            <div>
-              <span class="section-kicker">KỆ SÁCH</span>
-              <h2>The Fate Collection</h2>
-            </div>
-          </div>
-
-          <div class="novel-scroll">
-            <a class="novel-card" href="work.html?work=fsn">
-              <div class="novel-cover cover-hf">
-                <img
-                  class="cover-img"
-                  data-img="img/fsn"
-                  alt=""
-                  loading="lazy"
-                  onerror="this.remove()"
-                />
-                <span class="cover-label">Fate/stay night</span>
-              </div>
-              <div class="novel-info">
-                <strong>Fate/stay night</strong>
-                <span>Kinoko Nasu · 4 tập</span>
-              </div>
-            </a>
-            <a class="novel-card" href="work.html?work=elmelloi">
-              <div class="novel-cover cover-elmelloi">
-                <img
-                  class="cover-img"
-                  data-img="img/elmelloi"
-                  alt=""
-                  loading="lazy"
-                  onerror="this.remove()"
-                />
-
-                <span class="cover-label">Lord El-Melloi II</span>
-              </div>
-              <div class="novel-info">
-                <strong>Lord El-Melloi II</strong>
-                <span>Makoto Sanda · 4 tập</span>
-              </div>
-            </a>
-            <a class="novel-card" href="work.html?work=sf">
-              <div class="novel-cover cover-sf">
-                <img
-                  class="cover-img"
-                  data-img="img/sf"
-                  alt=""
-                  loading="lazy"
-                  onerror="this.remove()"
-                />
-
-                <span class="cover-label">Fate/Strange Fake</span>
-              </div>
-              <div class="novel-info">
-                <strong>Fate/Strange Fake</strong>
-                <span>Ryohgo Narita · 9 tập</span>
-              </div>
-            </a>
-            <a class="novel-card" href="work.html?work=apoc">
-              <div class="novel-cover cover-apoc">
-                <img
-                  class="cover-img"
-                  data-img="img/apoc"
-                  alt=""
-                  loading="lazy"
-                  onerror="this.remove()"
-                />
-
-                <span class="cover-label">Fate/Apocrypha</span>
-              </div>
-              <div class="novel-info">
-                <strong>Fate/Apocrypha</strong>
-                <span>Yuichiro Higashide · 5 tập</span>
-              </div>
-            </a>
-          </div>
-        </section>
-
-        <!-- 3. MAIN AREAS (Giống Fate Café) -->
-        <section id="areas" class="content-section">
-          <div class="section-header">
-            <div>
-              <span class="section-kicker">KHÁM PHÁ</span>
-              <h2>Main areas</h2>
-            </div>
-          </div>
-
-          <div class="areas-grid">
-            <a href="#home" class="area-card area-bgm">
-              <div class="area-media">
-                <img
-                  class="area-img"
-                  data-img="img/fgo"
-                  alt=""
-                  loading="lazy"
-                  onerror="this.remove()"
-                />
-              </div>
-              <div class="area-title">
-                <h3>Fate Series</h3>
-                <span class="area-arrow">→</span>
-              </div>
-            </a>
-            <a href="#stories" class="area-card area-banners">
-              <div class="area-media">
-                <img
-                  class="area-img"
-                  data-img="img/novel"
-                  alt=""
-                  loading="lazy"
-                  onerror="this.remove()"
-                />
-              </div>
-              <div class="area-title">
-                <h3>Visual Novels</h3>
-                <span class="area-arrow">→</span>
-              </div>
-            </a>
-            <a href="#characters" class="area-card area-servants">
-              <div class="area-media">
-                <img
-                  class="area-img"
-                  data-img="img/fgoservant"
-                  alt=""
-                  loading="lazy"
-                  onerror="this.remove()"
-                />
-              </div>
-              <div class="area-title">
-                <h3>Servants</h3>
-                <span class="area-arrow">→</span>
-              </div>
-            </a>
-          </div>
-        </section>
-
-        <!-- 4. PHẦN GIỚI THIỆU CLASS -->
-        <section id="characters" class="content-section">
-          <div class="section-header">
-            <div>
-              <span class="section-kicker">SERVANTS</span>
-              <h2>Giới Thiệu Class Nhân Vật</h2>
-            </div>
-          </div>
-
-          <div class="character-grid">
-            <article class="char-card char-saber">
-              <img
-                class="char-img"
-                src="img/SaberCardGold.webp"
-                alt=""
-                loading="lazy"
-                onerror="this.remove()"
-              />
-              <div class="char-overlay">
-                <span class="char-class">SABER</span>
-              </div>
-            </article>
-
-            <article class="char-card char-archer">
-              <img
-                class="char-img"
-                src="img/ArcherCardGold.webp"
-                alt=""
-                loading="lazy"
-                onerror="this.remove()"
-              />
-              <div class="char-overlay">
-                <span class="char-class">ARCHER</span>
-              </div>
-            </article>
-
-            <article class="char-card char-lancer">
-              <img
-                class="char-img"
-                src="img/LancerCardGold.webp"
-                alt=""
-                loading="lazy"
-                onerror="this.remove()"
-              />
-              <div class="char-overlay">
-                <span class="char-class">LANCER</span>
-              </div>
-            </article>
-
-            <article class="char-card char-rider">
-              <img
-                class="char-img"
-                src="img/RiderCardGold.webp"
-                alt=""
-                loading="lazy"
-                onerror="this.remove()"
-              />
-              <div class="char-overlay">
-                <span class="char-class">RIDER</span>
-              </div>
-            </article>
-
-            <article class="char-card char-caster">
-              <img
-                class="char-img"
-                src="img/CasterCardGold.webp"
-                alt=""
-                loading="lazy"
-                onerror="this.remove()"
-              />
-              <div class="char-overlay">
-                <span class="char-class">CASTER</span>
-              </div>
-            </article>
-
-            <article class="char-card char-assassin">
-              <img
-                class="char-img"
-                src="img/AssassinCardGold.webp"
-                alt=""
-                loading="lazy"
-                onerror="this.remove()"
-              />
-              <div class="char-overlay">
-                <span class="char-class">ASSASSIN</span>
-              </div>
-            </article>
-
-            <article class="char-card char-berserker">
-              <img
-                class="char-img"
-                src="img/BerserkerCardGold.webp"
-                alt=""
-                loading="lazy"
-                onerror="this.remove()"
-              />
-              <div class="char-overlay">
-                <span class="char-class">BERSERKER</span>
-              </div>
-            </article>
-
-            <article class="char-card char-ruler">
-              <img
-                class="char-img"
-                src="img/RulerCardGold.webp"
-                alt=""
-                loading="lazy"
-                onerror="this.remove()"
-              />
-              <div class="char-overlay">
-                <span class="char-class">RULER</span>
-              </div>
-            </article>
-
-            <article class="char-card char-mooncancer">
-              <img
-                class="char-img"
-                src="img/MoonCancerCardGold.webp"
-                alt=""
-                loading="lazy"
-                onerror="this.remove()"
-              />
-              <div class="char-overlay">
-                <span class="char-class">MOONCANCER</span>
-              </div>
-            </article>
-
-            <article class="char-card char-berserker">
-              <img
-                class="char-img"
-                src="img/AvengerBackGold.webp"
-                alt=""
-                loading="lazy"
-                onerror="this.remove()"
-              />
-              <div class="char-overlay">
-                <span class="char-class">AVENGER</span>
-              </div>
-            </article>
-
-            <article class="char-card char-pretender">
-              <img
-                class="char-img"
-                src="img/PretenderCard.webp"
-                alt=""
-                loading="lazy"
-                onerror="this.remove()"
-              />
-              <div class="char-overlay">
-                <span class="char-class">PRETENDER</span>
-              </div>
-            </article>
-
-            <article class="char-card char-alterego">
-              <img
-                class="char-img"
-                src="img/AlterEgoCardGold.webp"
-                alt=""
-                loading="lazy"
-                onerror="this.remove()"
-              />
-              <div class="char-overlay">
-                <span class="char-class">ALTER EGO</span>
-              </div>
-            </article>
-
-            <article class="char-card char-foreigner">
-              <img
-                class="char-img"
-                src="img/ForeignerClassCard.webp"
-                alt=""
-                loading="lazy"
-                onerror="this.remove()"
-              />
-              <div class="char-overlay">
-                <span class="char-class">FOREIGNER</span>
-              </div>
-            </article>
-
-            <article class="char-card char-shielder">
-              <img
-                class="char-img"
-                src="img/ShielderCardGold.webp"
-                alt=""
-                loading="lazy"
-                onerror="this.remove()"
-              />
-              <div class="char-overlay">
-                <span class="char-class">SHIELDER</span>
-              </div>
-            </article>
-
-            <article class="char-card char-beast">
-              <img
-                class="char-img"
-                src="img/OlgaCardGold.webp"
-                alt=""
-                loading="lazy"
-                onerror="this.remove()"
-              />
-              <div class="char-overlay">
-                <span class="char-class">BEAST</span>
-              </div>
-            </article>
-          </div>
-        </section>
-      </main>
-
-      <!-- TASKBAR / SIDEBAR CỐ ĐỊNH BÊN PHẢI (Có thể thu gọn / mở rộng) -->
-      <aside class="right-taskbar" aria-label="Thanh công cụ bên phải">
-        <div class="taskbar-top">
-          <!-- 3 icon cũ được giữ lại: Đăng nhập, Ngôn ngữ, Chia sẻ -->
-          <div class="kept-icons">
-            <a
-              href="#login-modal"
-              class="icon-btn"
-              title="Đăng nhập"
-              aria-label="Đăng nhập"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-              >
-                <circle cx="12" cy="8" r="3.5" />
-                <path d="M5 19.5c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5" />
-              </svg>
-            </a>
-          </div>
-
-          <nav class="taskbar-nav">
-            <a href="#home" class="task-link active" title="Home">
-              <span class="nav-ico">⌂</span>
-              <span class="nav-label">Home</span>
-            </a>
-
-            <p class="task-group-title">DATABASE</p>
-            <a href="#stories" class="task-link" title="FGO Reader">
-              <span class="nav-ico">▤</span>
-              <span class="nav-label">FGO Reader</span>
-            </a>
-            <a href="#areas" class="task-link" title="Main areas">
-              <span class="nav-ico">◫</span>
-              <span class="nav-label">Main areas</span>
-            </a>
-            <a href="#characters" class="task-link" title="Servants">
-              <span class="nav-ico">✦</span>
-              <span class="nav-label">Servants</span>
-            </a>
-          </nav>
-        </div>
-
-        <div class="taskbar-bottom">
-          <a href="#login-modal" class="signin-card" title="Đăng nhập">
-            <span class="signin-icon">↳</span>
-            <div class="signin-text">
-              <strong>Đăng nhập</strong>
-              <small>Truy cập tài khoản</small>
+            <div class="novel-info">
+              <strong>Fate/stay night</strong>
+              <span>Kinoko Nasu · 4 tập</span>
             </div>
           </a>
+          <a class="novel-card" href="work.html?work=elmelloi">
+            <div class="novel-cover cover-elmelloi">
+              <img class="cover-img" data-img="img/elmelloi" alt="" loading="lazy" onerror="this.remove()" />
 
-          <!-- Nút Collapse / Mở rộng thanh taskbar -->
-          <label
-            for="sidebar-toggle"
-            class="collapse-btn"
-            title="Thu gọn / Mở rộng thanh bên"
-          >
-            <span class="collapse-arrow">›</span>
-            <span class="collapse-label">Thu gọn</span>
-          </label>
+              <span class="cover-label">Lord El-Melloi II</span>
+            </div>
+            <div class="novel-info">
+              <strong>Lord El-Melloi II</strong>
+              <span>Makoto Sanda · 4 tập</span>
+            </div>
+          </a>
+          <a class="novel-card" href="work.html?work=sf">
+            <div class="novel-cover cover-sf">
+              <img class="cover-img" data-img="img/sf" alt="" loading="lazy" onerror="this.remove()" />
+
+              <span class="cover-label">Fate/Strange Fake</span>
+            </div>
+            <div class="novel-info">
+              <strong>Fate/Strange Fake</strong>
+              <span>Ryohgo Narita · 9 tập</span>
+            </div>
+          </a>
+          <a class="novel-card" href="work.html?work=apoc">
+            <div class="novel-cover cover-apoc">
+              <img class="cover-img" data-img="img/apoc" alt="" loading="lazy" onerror="this.remove()" />
+
+              <span class="cover-label">Fate/Apocrypha</span>
+            </div>
+            <div class="novel-info">
+              <strong>Fate/Apocrypha</strong>
+              <span>Yuichiro Higashide · 5 tập</span>
+            </div>
+          </a>
         </div>
-      </aside>
-    </div>
+      </section>
 
-    <!-- POPUP ĐĂNG NHẬP CŨ (Hoạt động hoàn toàn bằng CSS :target) -->
-    <div
-      id="login-modal"
-      class="modal-overlay"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="login-title"
-    >
-      <a href="#home" class="modal-backdrop-close" aria-label="Đóng popup"></a>
-      <div class="modal-box">
-        <a href="#home" class="modal-close" aria-label="Đóng">×</a>
-        <form class="login-form" action="#" method="post">
-          <label class="field">
-            <span>Email / Tên tài khoản</span>
-            <input type="text" placeholder="nhap@email.com" required />
-          </label>
-
-          <label class="field">
-            <span>Mật khẩu</span>
-            <input type="password" placeholder="••••••••" required />
-          </label>
-
-          <div class="form-row">
-            <label class="remember">
-              <input type="checkbox" />
-              <span>Ghi nhớ đăng nhập</span>
-            </label>
-            <a href="#login-modal" class="forgot-link">Quên mật khẩu?</a>
+      <!-- 3. MAIN AREAS (Giống Fate Café) -->
+      <section id="areas" class="content-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">KHÁM PHÁ</span>
+            <h2>Main areas</h2>
           </div>
+        </div>
 
-          <button type="submit" class="btn-submit">Đăng nhập</button>
-        </form>
+        <div class="areas-grid">
+          <a href="#home" class="area-card area-bgm">
+            <div class="area-media">
+              <img class="area-img" data-img="img/fgo" alt="" loading="lazy" onerror="this.remove()" />
+            </div>
+            <div class="area-title">
+              <h3>Fate Series</h3>
+              <span class="area-arrow">→</span>
+            </div>
+          </a>
+          <a href="#stories" class="area-card area-banners">
+            <div class="area-media">
+              <img class="area-img" data-img="img/novel" alt="" loading="lazy" onerror="this.remove()" />
+            </div>
+            <div class="area-title">
+              <h3>Visual Novels</h3>
+              <span class="area-arrow">→</span>
+            </div>
+          </a>
+          <a href="#characters" class="area-card area-servants">
+            <div class="area-media">
+              <img class="area-img" data-img="img/fgoservant" alt="" loading="lazy" onerror="this.remove()" />
+            </div>
+            <div class="area-title">
+              <h3>Servants</h3>
+              <span class="area-arrow">→</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. PHẦN GIỚI THIỆU CLASS -->
+      <section id="characters" class="content-section">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">SERVANTS</span>
+            <h2>Giới Thiệu Class Nhân Vật</h2>
+          </div>
+        </div>
+
+        <div class="character-grid">
+          <article tabindex="0" role="button" aria-label="View class card" class="char-card char-saber">
+            <img class="char-img" src="img/SaberCardGold.webp" alt="" loading="lazy"
+              onerror="this.style.display='none'" />
+            <div class="char-overlay">
+              <span class="char-class">SABER</span>
+            </div>
+          </article>
+
+          <article tabindex="0" role="button" aria-label="View class card" class="char-card char-archer">
+            <img class="char-img" src="img/ArcherCardGold.webp" alt="" loading="lazy"
+              onerror="this.style.display='none'" />
+            <div class="char-overlay">
+              <span class="char-class">ARCHER</span>
+            </div>
+          </article>
+
+          <article tabindex="0" role="button" aria-label="View class card" class="char-card char-lancer">
+            <img class="char-img" src="img/LancerCardGold.webp" alt="" loading="lazy"
+              onerror="this.style.display='none'" />
+            <div class="char-overlay">
+              <span class="char-class">LANCER</span>
+            </div>
+          </article>
+
+          <article tabindex="0" role="button" aria-label="View class card" class="char-card char-rider">
+            <img class="char-img" src="img/RiderCardGold.webp" alt="" loading="lazy"
+              onerror="this.style.display='none'" />
+            <div class="char-overlay">
+              <span class="char-class">RIDER</span>
+            </div>
+          </article>
+
+          <article tabindex="0" role="button" aria-label="View class card" class="char-card char-caster">
+            <img class="char-img" src="img/CasterCardGold.webp" alt="" loading="lazy"
+              onerror="this.style.display='none'" />
+            <div class="char-overlay">
+              <span class="char-class">CASTER</span>
+            </div>
+          </article>
+
+          <article tabindex="0" role="button" aria-label="View class card" class="char-card char-assassin">
+            <img class="char-img" src="img/AssassinCardGold.webp" alt="" loading="lazy"
+              onerror="this.style.display='none'" />
+            <div class="char-overlay">
+              <span class="char-class">ASSASSIN</span>
+            </div>
+          </article>
+
+          <article tabindex="0" role="button" aria-label="View class card" class="char-card char-berserker">
+            <img class="char-img" src="img/BerserkerCardGold.webp" alt="" loading="lazy"
+              onerror="this.style.display='none'" />
+            <div class="char-overlay">
+              <span class="char-class">BERSERKER</span>
+            </div>
+          </article>
+
+          <article tabindex="0" role="button" aria-label="View class card" class="char-card char-ruler">
+            <img class="char-img" src="img/RulerCardGold.webp" alt="" loading="lazy"
+              onerror="this.style.display='none'" />
+            <div class="char-overlay">
+              <span class="char-class">RULER</span>
+            </div>
+          </article>
+
+          <article tabindex="0" role="button" aria-label="View class card" class="char-card char-mooncancer">
+            <img class="char-img" src="img/MoonCancerCardGold.webp" alt="" loading="lazy"
+              onerror="this.style.display='none'" />
+            <div class="char-overlay">
+              <span class="char-class">MOONCANCER</span>
+            </div>
+          </article>
+
+          <article tabindex="0" role="button" aria-label="View class card" class="char-card char-berserker">
+            <img class="char-img" src="img/AvengerBackGold.webp" alt="" loading="lazy"
+              onerror="this.style.display='none'" />
+            <div class="char-overlay">
+              <span class="char-class">AVENGER</span>
+            </div>
+          </article>
+
+          <article tabindex="0" role="button" aria-label="View class card" class="char-card char-pretender">
+            <img class="char-img" src="img/PretenderCard.webp" alt="" loading="lazy"
+              onerror="this.style.display='none'" />
+            <div class="char-overlay">
+              <span class="char-class">PRETENDER</span>
+            </div>
+          </article>
+
+          <article tabindex="0" role="button" aria-label="View class card" class="char-card char-alterego">
+            <img class="char-img" src="img/AlterEgoCardGold.webp" alt="" loading="lazy"
+              onerror="this.style.display='none'" />
+            <div class="char-overlay">
+              <span class="char-class">ALTER EGO</span>
+            </div>
+          </article>
+
+          <article tabindex="0" role="button" aria-label="View class card" class="char-card char-foreigner">
+            <img class="char-img" src="img/ForeignerClassCard.webp" alt="" loading="lazy"
+              onerror="this.style.display='none'" />
+            <div class="char-overlay">
+              <span class="char-class">FOREIGNER</span>
+            </div>
+          </article>
+
+          <article tabindex="0" role="button" aria-label="View class card" class="char-card char-shielder">
+            <img class="char-img" src="img/ShielderCardGold.webp" alt="" loading="lazy"
+              onerror="this.style.display='none'" />
+            <div class="char-overlay">
+              <span class="char-class">SHIELDER</span>
+            </div>
+          </article>
+
+          <article tabindex="0" role="button" aria-label="View class card" class="char-card char-beast">
+            <img class="char-img" src="img/OlgaCardGold.webp" alt="" loading="lazy"
+              onerror="this.style.display='none'" />
+            <div class="char-overlay">
+              <span class="char-class">BEAST</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- TASKBAR / SIDEBAR CỐ ĐỊNH BÊN PHẢI (Có thể thu gọn / mở rộng) -->
+    <aside class="right-taskbar" aria-label="Thanh công cụ bên phải">
+      <div class="taskbar-top">
+        <!-- 3 icon cũ được giữ lại: Đăng nhập, Ngôn ngữ, Chia sẻ -->
+        <div class="kept-icons">
+          <a href="#login-modal" class="icon-btn" title="Đăng nhập" aria-label="Đăng nhập">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="8" r="3.5" />
+              <path d="M5 19.5c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5" />
+            </svg>
+          </a>
+        </div>
+
+        <nav class="taskbar-nav">
+          <a href="#home" class="task-link active" title="Home">
+            <span class="nav-ico">⌂</span>
+            <span class="nav-label">Home</span>
+          </a>
+
+          <p class="task-group-title">DATABASE</p>
+          <a href="#stories" class="task-link" title="FGO Reader">
+            <span class="nav-ico">▤</span>
+            <span class="nav-label">FGO Reader</span>
+          </a>
+          <a href="#areas" class="task-link" title="Main areas">
+            <span class="nav-ico">◫</span>
+            <span class="nav-label">Main areas</span>
+          </a>
+          <a href="#characters" class="task-link" title="Servants">
+            <span class="nav-ico">✦</span>
+            <span class="nav-label">Servants</span>
+          </a>
+        </nav>
       </div>
+
+      <div class="taskbar-bottom">
+        <a href="#login-modal" class="signin-card" title="Đăng nhập">
+          <span class="signin-icon">↳</span>
+          <div class="signin-text">
+            <strong>Đăng nhập</strong>
+            <small>Truy cập tài khoản</small>
+          </div>
+        </a>
+
+        <!-- Nút Collapse / Mở rộng thanh taskbar -->
+        <label for="sidebar-toggle" class="collapse-btn" title="Thu gọn / Mở rộng thanh bên">
+          <span class="collapse-arrow">›</span>
+          <span class="collapse-label">Thu gọn</span>
+        </label>
+      </div>
+    </aside>
+  </div>
+
+  <!-- POPUP ĐĂNG NHẬP CŨ (Hoạt động hoàn toàn bằng CSS :target) -->
+  <div id="login-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <a href="#home" class="modal-backdrop-close" aria-label="Đóng popup"></a>
+    <div class="modal-box">
+      <a href="#home" class="modal-close" aria-label="Đóng">×</a>
+      <form class="login-form" action="#" method="post">
+        <label class="field">
+          <span>Email / Tên tài khoản</span>
+          <input type="text" placeholder="nhap@email.com" required />
+        </label>
+
+        <label class="field">
+          <span>Mật khẩu</span>
+          <input type="password" placeholder="••••••••" required />
+        </label>
+
+        <div class="form-row">
+          <label class="remember">
+            <input type="checkbox" />
+            <span>Ghi nhớ đăng nhập</span>
+          </label>
+          <a href="#login-modal" class="forgot-link">Quên mật khẩu?</a>
+        </div>
+
+        <button type="submit" class="btn-submit">Đăng nhập</button>
+      </form>
     </div>
-    <script src="img-fallback.js"></script>
-    <script>
-      const heroVideo = document.getElementById("hero-video");
-      const videoToggle = document.getElementById("video-toggle");
-      videoToggle.addEventListener("click", () => {
-        if (heroVideo.paused) heroVideo.play();
-        else heroVideo.pause();
+  </div>
+  <!-- SERVANT CLASS CARD VIEWER: tách riêng khỏi popup đăng nhập -->
+  <div id="servant-card-modal" class="servant-modal" aria-hidden="true">
+    <button type="button" class="servant-modal-backdrop" data-close-servant aria-label="Đóng cửa sổ"></button>
+    <section class="servant-modal-panel" role="dialog" aria-modal="true" aria-label="Thông tin Servant Class">
+      <button type="button" class="servant-modal-close" data-close-servant aria-label="Đóng">&times;</button>
+      <div id="servant-card-body" class="servant-body"></div>
+    </section>
+  </div>
+
+  <style>
+    /* Nội dung popup Servant (không dùng iframe) */
+    .servant-modal-panel {
+      overflow: hidden;
+    }
+
+    .servant-body {
+      height: 100%;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 26px 22px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: Georgia, "Times New Roman", serif;
+      background: #100d0b;
+      color: #f3ede4;
+    }
+
+    .servant-body img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 360px;
+      max-height: min(44vh, 360px);
+      object-fit: contain;
+      margin: 0 auto 16px;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .7));
+      flex-shrink: 0;
+    }
+
+    .servant-teachings {
+      width: 100%;
+      max-width: 500px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(230, 194, 139, .42);
+    }
+
+    .servant-class-name {
+      text-align: center;
+      color: #e6c28b;
+      font-size: 13px;
+      letter-spacing: .28em;
+      margin-bottom: 6px;
+    }
+
+    .servant-teachings h2 {
+      margin: 0 0 14px;
+      text-align: center;
+      color: #ffdca6;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      font-family: inherit;
+    }
+
+    .servant-teachings ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .servant-teachings li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+      background: rgba(230, 194, 139, .07);
+      border: 1px solid rgba(230, 194, 139, .2);
+      border-radius: 8px;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .servant-teachings .num {
+      flex: 0 0 26px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #e6c28b;
+      color: #16100a;
+      font: 700 14px/26px Georgia, serif;
+      text-align: center;
+    }
+  </style>
+  <script src="img-fallback.js"></script>
+  <script>
+    const heroVideo = document.getElementById("hero-video");
+    const videoToggle = document.getElementById("video-toggle");
+    videoToggle.addEventListener("click", () => {
+      if (heroVideo.paused) heroVideo.play();
+      else heroVideo.pause();
+    });
+    const syncVideoBtn = () => {
+      const paused = heroVideo.paused;
+      videoToggle.classList.toggle("is-paused", paused);
+      videoToggle.setAttribute(
+        "aria-label",
+        paused ? "Tiếp tục phát video" : "Tạm dừng video",
+      );
+    };
+    heroVideo.addEventListener("play", syncVideoBtn);
+    heroVideo.addEventListener("pause", syncVideoBtn);
+    syncVideoBtn();
+  </script>
+
+  <script>
+    // Bấm vào thẻ Servant -> mở popup. Viết ở cú pháp cũ (ES5) để chạy được trên mọi trình duyệt.
+    (function () {
+      var modal = document.getElementById("servant-card-modal");
+      var body = document.getElementById("servant-card-body");
+      var lastFocusedCard = null;
+      var TEACHINGS = [
+        "Yêu Tổ quốc, yêu đồng bào.",
+        "Học tập tốt, lao động tốt.",
+        "Đoàn kết tốt, kỷ luật tốt.",
+        "Giữ gìn vệ sinh thật tốt.",
+        "Khiêm tốn, thật thà, dũng cảm."
+      ];
+
+      function openServantCard(card) {
+        var image = card.querySelector(".char-img");
+        var imagePath = image ? image.getAttribute("src") : "";
+        var classEl = card.querySelector(".char-class");
+        var className = classEl ? classEl.textContent.replace(/^\s+|\s+$/g, "") : "Servant";
+        lastFocusedCard = card;
+
+        body.innerHTML = "";
+        if (imagePath) {
+          var img = document.createElement("img");
+          img.src = imagePath;
+          img.alt = className + " class card";
+          img.onerror = function () { img.style.display = "none"; };
+          body.appendChild(img);
+        }
+        var box = document.createElement("div");
+        box.className = "servant-teachings";
+        var name = document.createElement("div");
+        name.className = "servant-class-name";
+        name.textContent = className;
+        var title = document.createElement("h2");
+        title.textContent = "5 điều Bác Hồ dạy";
+        var list = document.createElement("ol");
+        for (var i = 0; i < TEACHINGS.length; i++) {
+          var li = document.createElement("li");
+          var num = document.createElement("span");
+          num.className = "num";
+          num.textContent = String(i + 1);
+          var txt = document.createElement("span");
+          txt.textContent = TEACHINGS[i];
+          li.appendChild(num);
+          li.appendChild(txt);
+          list.appendChild(li);
+        }
+        box.appendChild(name);
+        box.appendChild(title);
+        box.appendChild(list);
+        body.appendChild(box);
+        body.scrollTop = 0;
+
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("servant-modal-open");
+        var closeBtn = modal.querySelector(".servant-modal-close");
+        if (closeBtn && closeBtn.focus) closeBtn.focus();
+      }
+
+      function closeServantCard() {
+        if (!modal.classList.contains("is-open")) return;
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("servant-modal-open");
+        body.innerHTML = "";
+        if (lastFocusedCard && lastFocusedCard.focus) lastFocusedCard.focus();
+      }
+
+      function findCard(el) {
+        while (el && el !== document) {
+          if (el.classList && el.classList.contains("char-card") && el.closest && el.closest("#characters")) return el;
+          el = el.parentNode;
+        }
+        return null;
+      }
+
+      // Event delegation: bắt click ở cấp document nên không phụ thuộc từng thẻ
+      document.addEventListener("click", function (e) {
+        var t = e.target;
+        if (t && t.nodeType === 3) t = t.parentNode;
+        var card = findCard(t);
+        if (card) { openServantCard(card); return; }
+        while (t && t !== document) {
+          if (t.hasAttribute && t.hasAttribute("data-close-servant")) { closeServantCard(); return; }
+          t = t.parentNode;
+        }
       });
-      const syncVideoBtn = () => {
-        const paused = heroVideo.paused;
-        videoToggle.classList.toggle("is-paused", paused);
-        videoToggle.setAttribute(
-          "aria-label",
-          paused ? "Tiếp tục phát video" : "Tạm dừng video",
-        );
-      };
-      heroVideo.addEventListener("play", syncVideoBtn);
-      heroVideo.addEventListener("pause", syncVideoBtn);
-      syncVideoBtn();
-    </script>
-  </body>
+      document.addEventListener("keydown", function (e) {
+        var key = e.key || e.keyCode;
+        if (key === "Escape" || key === "Esc" || key === 27) { closeServantCard(); return; }
+        if (key === "Enter" || key === " " || key === 13 || key === 32) {
+          var card = findCard(e.target);
+          if (card) { e.preventDefault(); openServantCard(card); }
+        }
+      });
+    })();
+  </script>
+</body>
+
 </html>
