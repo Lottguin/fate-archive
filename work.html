@@ -75,13 +75,13 @@
       </div>
       <aside class="right-taskbar" aria-label="Thanh công cụ bên phải">
         <div class="taskbar-top">
-          <!-- 3 icon cũ được giữ lại: Đăng nhập, Ngôn ngữ, Chia sẻ -->
+          <!-- 3 icon cũ được giữ lại: Đăng ký, Ngôn ngữ, Chia sẻ -->
           <div class="kept-icons">
             <a
               href="#login-modal"
               class="icon-btn"
-              title="Đăng nhập"
-              aria-label="Đăng nhập"
+              title="Đăng ký"
+              aria-label="Đăng ký"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -118,11 +118,11 @@
         </div>
 
         <div class="taskbar-bottom">
-          <a href="#login-modal" class="signin-card" title="Đăng nhập">
+          <a href="#login-modal" class="signin-card" title="Đăng ký">
             <span class="signin-icon">↳</span>
             <div class="signin-text">
-              <strong>Đăng nhập</strong>
-              <small>Truy cập tài khoản</small>
+              <strong>Đăng ký</strong>
+              <small>Tạo tài khoản mới</small>
             </div>
           </a>
 
@@ -164,6 +164,20 @@
             <input type="password" placeholder="••••••••" required />
           </label>
 
+          <fieldset class="gender-field">
+            <legend>Giới tính</legend>
+            <input type="radio" name="gender" id="gender-male" value="nam" />
+            <label for="gender-male">Nam</label>
+            <input type="radio" name="gender" id="gender-female" value="nu" />
+            <label for="gender-female">Nữ</label>
+            <input type="radio" name="gender" id="gender-gay" value="gay" />
+            <label for="gender-gay">Gay</label>
+            <label class="gay-confirm">
+              <input type="checkbox" name="gay_sure" />
+              <span>You sure?</span>
+            </label>
+          </fieldset>
+
           <div class="form-row">
             <label class="remember">
               <input type="checkbox" />
@@ -172,7 +186,12 @@
             <a href="#login-modal" class="forgot-link">Quên mật khẩu?</a>
           </div>
 
-          <button type="submit" class="btn-submit">Đăng nhập</button>
+          <label class="captcha-box">
+            <input type="checkbox" name="robot" />
+            <span>Bấm vào nếu bạn là robot</span>
+          </label>
+
+          <button type="submit" class="btn-submit">Đăng ký</button>
         </form>
       </div>
     </div>

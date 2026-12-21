@@ -35,14 +35,18 @@
 
         <!-- 1. KHUNG VIDEO FATE TỰ ĐỘNG CHẠY -->
         <section id="home" class="video-hero">
-        <div class="video-frame">
-            <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
-              <iframe src="https://drive.google.com/file/d/1Wtmnk4d-w2080ru54WRqS-hnLlHUKUB0/view?usp=sharing"
-                style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="autoplay; fullscreen"
-                allowfullscreen>
-              </iframe>
-            </div>
-        </div>
+          <div class="video-frame">
+            <video
+              class="hero-video"
+              id="hero-video"
+              autoplay
+              muted
+              loop
+              playsinline
+            >
+              <source src="introduction.mp4" type="video/mp4" />
+              Trình duyệt của bạn không hỗ trợ thẻ video.
+            </video>
 
             <div class="video-vignette"></div>
 
@@ -225,7 +229,7 @@
                 src="img/SaberCardGold.webp"
                 alt=""
                 loading="lazy"
-                onerror="this.style.display='none'"
+                onerror="this.remove()"
               />
               <div class="char-overlay">
                 <span class="char-class">SABER</span>
@@ -238,7 +242,7 @@
                 src="img/ArcherCardGold.webp"
                 alt=""
                 loading="lazy"
-                onerror="this.style.display='none'"
+                onerror="this.remove()"
               />
               <div class="char-overlay">
                 <span class="char-class">ARCHER</span>
@@ -251,7 +255,7 @@
                 src="img/LancerCardGold.webp"
                 alt=""
                 loading="lazy"
-                onerror="this.style.display='none'"
+                onerror="this.remove()"
               />
               <div class="char-overlay">
                 <span class="char-class">LANCER</span>
@@ -264,7 +268,7 @@
                 src="img/RiderCardGold.webp"
                 alt=""
                 loading="lazy"
-                onerror="this.style.display='none'"
+                onerror="this.remove()"
               />
               <div class="char-overlay">
                 <span class="char-class">RIDER</span>
@@ -277,7 +281,7 @@
                 src="img/CasterCardGold.webp"
                 alt=""
                 loading="lazy"
-                onerror="this.style.display='none'"
+                onerror="this.remove()"
               />
               <div class="char-overlay">
                 <span class="char-class">CASTER</span>
@@ -290,7 +294,7 @@
                 src="img/AssassinCardGold.webp"
                 alt=""
                 loading="lazy"
-                onerror="this.style.display='none'"
+                onerror="this.remove()"
               />
               <div class="char-overlay">
                 <span class="char-class">ASSASSIN</span>
@@ -303,7 +307,7 @@
                 src="img/BerserkerCardGold.webp"
                 alt=""
                 loading="lazy"
-                onerror="this.style.display='none'"
+                onerror="this.remove()"
               />
               <div class="char-overlay">
                 <span class="char-class">BERSERKER</span>
@@ -316,7 +320,7 @@
                 src="img/RulerCardGold.webp"
                 alt=""
                 loading="lazy"
-                onerror="this.style.display='none'"
+                onerror="this.remove()"
               />
               <div class="char-overlay">
                 <span class="char-class">RULER</span>
@@ -329,7 +333,7 @@
                 src="img/MoonCancerCardGold.webp"
                 alt=""
                 loading="lazy"
-                onerror="this.style.display='none'"
+                onerror="this.remove()"
               />
               <div class="char-overlay">
                 <span class="char-class">MOONCANCER</span>
@@ -342,7 +346,7 @@
                 src="img/AvengerBackGold.webp"
                 alt=""
                 loading="lazy"
-                onerror="this.style.display='none'"
+                onerror="this.remove()"
               />
               <div class="char-overlay">
                 <span class="char-class">AVENGER</span>
@@ -355,7 +359,7 @@
                 src="img/PretenderCard.webp"
                 alt=""
                 loading="lazy"
-                onerror="this.style.display='none'"
+                onerror="this.remove()"
               />
               <div class="char-overlay">
                 <span class="char-class">PRETENDER</span>
@@ -368,7 +372,7 @@
                 src="img/AlterEgoCardGold.webp"
                 alt=""
                 loading="lazy"
-                onerror="this.style.display='none'"
+                onerror="this.remove()"
               />
               <div class="char-overlay">
                 <span class="char-class">ALTER EGO</span>
@@ -381,7 +385,7 @@
                 src="img/ForeignerClassCard.webp"
                 alt=""
                 loading="lazy"
-                onerror="this.style.display='none'"
+                onerror="this.remove()"
               />
               <div class="char-overlay">
                 <span class="char-class">FOREIGNER</span>
@@ -394,7 +398,7 @@
                 src="img/ShielderCardGold.webp"
                 alt=""
                 loading="lazy"
-                onerror="this.style.display='none'"
+                onerror="this.remove()"
               />
               <div class="char-overlay">
                 <span class="char-class">SHIELDER</span>
@@ -407,7 +411,7 @@
                 src="img/OlgaCardGold.webp"
                 alt=""
                 loading="lazy"
-                onerror="this.style.display='none'"
+                onerror="this.remove()"
               />
               <div class="char-overlay">
                 <span class="char-class">BEAST</span>
@@ -420,13 +424,13 @@
       <!-- TASKBAR / SIDEBAR CỐ ĐỊNH BÊN PHẢI (Có thể thu gọn / mở rộng) -->
       <aside class="right-taskbar" aria-label="Thanh công cụ bên phải">
         <div class="taskbar-top">
-          <!-- 3 icon cũ được giữ lại: Đăng nhập, Ngôn ngữ, Chia sẻ -->
+          <!-- 3 icon cũ được giữ lại: Đăng ký, Ngôn ngữ, Chia sẻ -->
           <div class="kept-icons">
             <a
               href="#login-modal"
               class="icon-btn"
-              title="Đăng nhập"
-              aria-label="Đăng nhập"
+              title="Đăng ký"
+              aria-label="Đăng ký"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -463,11 +467,11 @@
         </div>
 
         <div class="taskbar-bottom">
-          <a href="#login-modal" class="signin-card" title="Đăng nhập">
+          <a href="#login-modal" class="signin-card" title="Đăng ký">
             <span class="signin-icon">↳</span>
             <div class="signin-text">
-              <strong>Đăng nhập</strong>
-              <small>Truy cập tài khoản</small>
+              <strong>Đăng ký</strong>
+              <small>Tạo tài khoản mới</small>
             </div>
           </a>
 
@@ -506,6 +510,20 @@
             <input type="password" placeholder="••••••••" required />
           </label>
 
+          <fieldset class="gender-field">
+            <legend>Giới tính</legend>
+            <input type="radio" name="gender" id="gender-male" value="nam" />
+            <label for="gender-male">Nam</label>
+            <input type="radio" name="gender" id="gender-female" value="nu" />
+            <label for="gender-female">Nữ</label>
+            <input type="radio" name="gender" id="gender-gay" value="gay" />
+            <label for="gender-gay">Gay</label>
+            <label class="gay-confirm">
+              <input type="checkbox" name="gay_sure" />
+              <span>You sure?</span>
+            </label>
+          </fieldset>
+
           <div class="form-row">
             <label class="remember">
               <input type="checkbox" />
@@ -514,31 +532,24 @@
             <a href="#login-modal" class="forgot-link">Quên mật khẩu?</a>
           </div>
 
-          <button type="submit" class="btn-submit">Đăng nhập</button>
+          <label class="captcha-box">
+            <input type="checkbox" name="robot" />
+            <span>Bấm vào nếu bạn là robot</span>
+          </label>
+
+          <button type="submit" class="btn-submit">Đăng ký</button>
         </form>
       </div>
     </div>
-    <!-- SERVANT CLASS CARD VIEWER: tách riêng khỏi popup đăng nhập -->
+    <!-- SERVANT CLASS CARD VIEWER: separate from the existing login popup -->
     <div id="servant-card-modal" class="servant-modal" aria-hidden="true">
       <button type="button" class="servant-modal-backdrop" data-close-servant aria-label="Đóng cửa sổ"></button>
       <section class="servant-modal-panel" role="dialog" aria-modal="true" aria-label="Thông tin Servant Class">
-        <button type="button" class="servant-modal-close" data-close-servant aria-label="Đóng">&times;</button>
-        <div id="servant-card-body" class="servant-body"></div>
+        <button type="button" class="servant-modal-close" data-close-servant aria-label="Đóng">×</button>
+        <iframe id="servant-card-frame" title="Servant Class card" loading="eager"></iframe>
       </section>
     </div>
 
-    <style>
-      /* Nội dung popup Servant (không dùng iframe) */
-      .servant-modal-panel { overflow: hidden; }
-      .servant-body { height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 26px 22px 30px; display: flex; flex-direction: column; align-items: center; font-family: Georgia, "Times New Roman", serif; background: #100d0b; color: #f3ede4; }
-      .servant-body img { display: block; width: auto; height: auto; max-width: 100%; max-height: 360px; max-height: min(44vh, 360px); object-fit: contain; margin: 0 auto 16px; filter: drop-shadow(0 12px 24px rgba(0,0,0,.7)); flex-shrink: 0; }
-      .servant-teachings { width: 100%; max-width: 500px; padding-top: 16px; border-top: 1px solid rgba(230,194,139,.42); }
-      .servant-class-name { text-align: center; color: #e6c28b; font-size: 13px; letter-spacing: .28em; margin-bottom: 6px; }
-      .servant-teachings h2 { margin: 0 0 14px; text-align: center; color: #ffdca6; font-size: 21px; font-weight: 600; letter-spacing: .04em; font-family: inherit; }
-      .servant-teachings ol { list-style: none; margin: 0; padding: 0; }
-      .servant-teachings li { display: flex; align-items: center; gap: 12px; padding: 9px 12px; margin-bottom: 8px; background: rgba(230,194,139,.07); border: 1px solid rgba(230,194,139,.2); border-radius: 8px; font-size: 16px; line-height: 1.45; }
-      .servant-teachings .num { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%; background: #e6c28b; color: #16100a; font: 700 14px/26px Georgia, serif; text-align: center; }
-    </style>
     <script src="img-fallback.js"></script>
     <script>
       const heroVideo = document.getElementById("hero-video");
@@ -561,64 +572,33 @@
     </script>
 
     <script>
-      // Bấm vào thẻ Servant -> mở popup. Viết ở cú pháp cũ (ES5) để chạy được trên mọi trình duyệt.
-      (function () {
-        var modal = document.getElementById("servant-card-modal");
-        var body = document.getElementById("servant-card-body");
-        var lastFocusedCard = null;
-        var TEACHINGS = [
-          "Yêu Tổ quốc, yêu đồng bào.",
-          "Học tập tốt, lao động tốt.",
-          "Đoàn kết tốt, kỷ luật tốt.",
-          "Giữ gìn vệ sinh thật tốt.",
-          "Khiêm tốn, thật thà, dũng cảm."
-        ];
+      // Click any of the 15 existing Servant cards to show its original image in an iframe.
+      (() => {
+        const modal = document.getElementById("servant-card-modal");
+        const frame = document.getElementById("servant-card-frame");
+        const cards = document.querySelectorAll("#characters .char-card");
+        let lastFocusedCard = null;
 
         function openServantCard(card) {
-          var image = card.querySelector(".char-img");
-          var imagePath = image ? image.getAttribute("src") : "";
-          var classEl = card.querySelector(".char-class");
-          var className = classEl ? classEl.textContent.replace(/^\s+|\s+$/g, "") : "Servant";
+          const image = card.querySelector(".char-img");
+          if (!image) return;
+          const imagePath = image.getAttribute("src");
+          const className = card.querySelector(".char-class")?.textContent.trim() || "Servant";
           lastFocusedCard = card;
 
-          body.innerHTML = "";
-          if (imagePath) {
-            var img = document.createElement("img");
-            img.src = imagePath;
-            img.alt = className + " class card";
-            img.onerror = function () { img.style.display = "none"; };
-            body.appendChild(img);
-          }
-          var box = document.createElement("div");
-          box.className = "servant-teachings";
-          var name = document.createElement("div");
-          name.className = "servant-class-name";
-          name.textContent = className;
-          var title = document.createElement("h2");
-          title.textContent = "5 điều Bác Hồ dạy";
-          var list = document.createElement("ol");
-          for (var i = 0; i < TEACHINGS.length; i++) {
-            var li = document.createElement("li");
-            var num = document.createElement("span");
-            num.className = "num";
-            num.textContent = String(i + 1);
-            var txt = document.createElement("span");
-            txt.textContent = TEACHINGS[i];
-            li.appendChild(num);
-            li.appendChild(txt);
-            list.appendChild(li);
-          }
-          box.appendChild(name);
-          box.appendChild(title);
-          box.appendChild(list);
-          body.appendChild(box);
-          body.scrollTop = 0;
-
+          // srcdoc is the iframe document; the image uses the repository's existing img/ asset.
+          frame.srcdoc = `<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#100d0b;color:#f3ede4}
+body{padding:28px 20px 30px;display:flex;flex-direction:column;align-items:center;font-family:Georgia,'Times New Roman',serif}
+img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 145px);object-fit:contain;object-position:center;margin:0 auto 22px;filter:drop-shadow(0 12px 24px #000b)}
+.description{width:min(100%,560px);padding:17px 12px 0;border-top:1px solid rgba(230,194,139,.42);text-align:center;color:#e6c28b;font-size:20px;letter-spacing:.04em}
+</style></head><body><img src="${imagePath}" alt="${className} class card"><div class="description">tôi bị ngu</div></body></html>`;
           modal.classList.add("is-open");
           modal.setAttribute("aria-hidden", "false");
           document.body.classList.add("servant-modal-open");
-          var closeBtn = modal.querySelector(".servant-modal-close");
-          if (closeBtn && closeBtn.focus) closeBtn.focus();
+          modal.querySelector(".servant-modal-close").focus();
         }
 
         function closeServantCard() {
@@ -626,36 +606,22 @@
           modal.classList.remove("is-open");
           modal.setAttribute("aria-hidden", "true");
           document.body.classList.remove("servant-modal-open");
-          body.innerHTML = "";
-          if (lastFocusedCard && lastFocusedCard.focus) lastFocusedCard.focus();
+          frame.srcdoc = "";
+          if (lastFocusedCard) lastFocusedCard.focus();
         }
 
-        function findCard(el) {
-          while (el && el !== document) {
-            if (el.classList && el.classList.contains("char-card") && el.closest && el.closest("#characters")) return el;
-            el = el.parentNode;
-          }
-          return null;
-        }
-
-        // Event delegation: bắt click ở cấp document nên không phụ thuộc từng thẻ
-        document.addEventListener("click", function (e) {
-          var t = e.target;
-          if (t && t.nodeType === 3) t = t.parentNode;
-          var card = findCard(t);
-          if (card) { openServantCard(card); return; }
-          while (t && t !== document) {
-            if (t.hasAttribute && t.hasAttribute("data-close-servant")) { closeServantCard(); return; }
-            t = t.parentNode;
-          }
+        cards.forEach(card => {
+          card.addEventListener("click", () => openServantCard(card));
+          card.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              openServantCard(card);
+            }
+          });
         });
-        document.addEventListener("keydown", function (e) {
-          var key = e.key || e.keyCode;
-          if (key === "Escape" || key === "Esc" || key === 27) { closeServantCard(); return; }
-          if (key === "Enter" || key === " " || key === 13 || key === 32) {
-            var card = findCard(e.target);
-            if (card) { e.preventDefault(); openServantCard(card); }
-          }
+        modal.querySelectorAll("[data-close-servant]").forEach(button => button.addEventListener("click", closeServantCard));
+        document.addEventListener("keydown", event => {
+          if (event.key === "Escape") closeServantCard();
         });
       })();
     </script>
